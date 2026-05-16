@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج إثبات ممارسة المهنة – هداياكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2444;
+    --navy-mid: #1A3A6B;
+    --gold: #C9993A;
+    --gold-light: #E8C06A;
+    --cream: #FBF7F0;
+    --white: #FFFFFF;
+    --gray-soft: #F4F1EC;
+    --gray-text: #6B7280;
+    --border: #DDD5C8;
+    --success: #1A6B4A;
+    --error: #9B1C1C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    color: var(--navy);
+    background-image:
+      radial-gradient(ellipse at 10% 0%, rgba(201,153,58,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 100%, rgba(15,36,68,0.06) 0%, transparent 60%);
+  }
+
+  /* ---- Header ---- */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(201,153,58,0.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: 80px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(201,153,58,0.07);
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 24px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-mark {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--navy);
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(201,153,58,0.35);
+  }
+  .header-text h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .header-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+  .gold-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent);
+  }
+
+  /* ---- Progress ---- */
+  .progress-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 22px 24px 0;
+  }
+  .progress-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 6px;
+  }
+  .step {
+    display: flex; align-items: center; gap: 8px;
+    flex: 1;
+    position: relative;
+  }
+  .step-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-text);
+    transition: all .3s;
+    flex-shrink: 0;
+  }
+  .step.active .step-num {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .step.done .step-num {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+  .step-label {
+    font-size: 12px;
+    color: var(--gray-text);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .step.active .step-label { color: var(--navy); font-weight: 700; }
+  .step.done .step-label { color: var(--gold); }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    margin: 0 8px;
+    transition: background .3s;
+  }
+  .step-line.done { background: var(--gold); }
+
+  /* ---- Card ---- */
+  .card {
+    max-width: 780px;
+    margin: 20px auto 40px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 4px 32px rgba(15,36,68,0.08);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--gray-soft);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 15px; font-weight: 700; }
+  .section-sub { font-size: 12px; color: var(--gray-text); margin-top: 2px; }
+
+  .form-body { padding: 28px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .form-grid.full { grid-template-columns: 1fr; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-group.span2 { grid-column: span 2; }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  label .req { color: var(--gold); font-size: 14px; }
+  label .hint { font-size: 11px; color: var(--gray-text); font-weight: 400; margin-right: 6px; }
+
+  input, select, textarea {
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--navy);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    width: 100%;
+    direction: rtl;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(26,58,107,0.08);
+  }
+  input.error, select.error { border-color: #DC2626; }
+  input::placeholder { color: #B0A898; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* ---- Nav buttons ---- */
+  .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    border-top: 1px solid var(--border);
+    background: var(--gray-soft);
+  }
+  .btn {
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 28px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15,36,68,0.25); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--gray-text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+  }
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,153,58,0.4); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+  /* ---- Review ---- */
+  .review-section { margin-bottom: 20px; }
+  .review-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .review-item label { font-size: 11px; color: var(--gray-text); font-weight: 500; }
+  .review-item .val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-top: 2px;
+  }
+
+  /* ---- Success ---- */
+  #successScreen {
+    display: none;
+    text-align: center;
+    padding: 60px 28px;
+  }
+  .success-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    box-shadow: 0 8px 24px rgba(201,153,58,0.35);
+    animation: popIn .5s cubic-bezier(.175,.885,.32,1.275);
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  #successScreen h2 { font-family: 'Tajawal', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+  #successScreen p { color: var(--gray-text); font-size: 14px; line-height: 1.7; }
+  .ref-code {
+    margin: 20px auto;
+    display: inline-block;
+    background: var(--gray-soft);
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* ---- Loading ---- */
+  .spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---- Toast ---- */
+  #toast {
+    position: fixed;
+    bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--navy);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform .3s;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #toast.error-toast { background: #9B1C1C; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .field-group.span2 { grid-column: span 1; }
+    .review-grid { grid-template-columns: 1fr; }
+    .header-inner { padding: 24px 16px; }
+    .form-body { padding: 20px 16px; }
+    .nav-btns { padding: 16px; }
+    .progress-wrap { padding: 16px 16px 0; }
+    .step-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-mark">هد</div>
+    <div class="header-text">
+      <h1>هداياكم للعطور</h1>
+      <p>Hdaiacom Perfume Co. · نموذج إثبات ممارسة المهنة</p>
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-steps">
+    <div class="step active" id="s1">
+      <div class="step-num">1</div>
+      <div class="step-label">البيانات الشخصية</div>
+    </div>
+    <div class="step-line" id="l1"></div>
+    <div class="step" id="s2">
+      <div class="step-num">2</div>
+      <div class="step-label">البيانات المهنية</div>
+    </div>
+    <div class="step-line" id="l2"></div>
+    <div class="step" id="s3">
+      <div class="step-num">3</div>
+      <div class="step-label">المراجعة والإرسال</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+
+  <!-- Step 1: Personal -->
+  <div id="page1">
+    <div class="section-header">
+      <div class="section-icon">👤</div>
+      <div>
+        <div class="section-title">أولاً: البيانات الشخصية</div>
+        <div class="section-sub">Personal Information</div>
+      </div>
+    </div>
+    <div class="form-body">
+      <div class="form-grid">
+        <div class="field-group span2">
+          <label>الاسم الكامل <span class="req">*</span> <span class="hint">كما في الهوية</span></label>
+          <input type="text" id="fullName" placeholder="مثال: محمد عبدالله الأحمد السالم">
+        </div>
+        <div class="field-group">
+          <label>رقم الهوية / الإقامة <span class="req">*</span></label>
+          <input type="text" id="idNumber" placeholder="1xxxxxxxxx" maxlength="10">
+        </div>
+        <div class="field-group">
+          <label>الجنسية <span class="req">*</span></label>
+          <input type="text" id="nationality" placeholder="مثال: سعودي، مصري...">
+        </div>
+        <div class="field-group">
+          <label>تاريخ الميلاد <span class="req">*</span></label>
+          <input type="date" id="dob">
+        </div>
+        <div class="field-group">
+          <label>رقم الجوال <span class="req">*</span></label>
+          <input type="tel" id="mobile" placeholder="05xxxxxxxx" maxlength="10">
+        </div>
+        <div class="field-group span2">
+          <label>البريد الإلكتروني <span class="hint">(اختياري)</span></label>
+          <input type="email" id="email" placeholder="name@example.com">
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <div></div>
+      <button class="btn btn-primary" onclick="goTo(2)">التالي ←</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Professional -->
+  <div id="page2" style="display:none">
+    <div class="section-header">
+      <div class="section-icon">💼</div>
+      <div>
+        <div class="section-title">ثانياً: البيانات المهنية والعلمية</div>
+        <div class="section-sub">Professional & Academic Information</div>
+      </div>
+    </div>
+    <div class="form-body">
+      <div class="form-grid">
+        <div class="field-group">
+          <label>المسمى الوظيفي في العقد <span class="req">*</span></label>
+          <input type="text" id="jobTitleContract" placeholder="مثال: محاسب أول">
+        </div>
+        <div class="field-group">
+          <label>المسمى الوظيفي في الهوية <span class="req">*</span></label>
+          <input type="text" id="jobTitleId" placeholder="مثال: موظف إداري">
+        </div>
+        <div class="field-group">
+          <label>التخصص المهني <span class="req">*</span></label>
+          <input type="text" id="specialization" placeholder="مثال: محاسبة مالية">
+        </div>
+        <div class="field-group">
+          <label>اسم جهة العمل</label>
+          <input type="text" id="employer" value="هداياكم للعطور" readonly style="background:#f0f0f0;color:#888">
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-header" style="margin: 0 -28px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0;">
+        <div class="section-icon">🎓</div>
+        <div>
+          <div class="section-title">ثالثاً: المؤهل العلمي</div>
+          <div class="section-sub">Academic Qualification</div>
+        </div>
+      </div>
+      <br>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label>الدرجة العلمية <span class="req">*</span></label>
+          <select id="degree">
+            <option value="">-- اختر --</option>
+            <option>ثانوية عامة</option>
+            <option>دبلوم</option>
+            <option>بكالوريوس</option>
+            <option>ماجستير</option>
+            <option>دكتوراه</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>تخصص الشهادة <span class="req">*</span></label>
+          <input type="text" id="major" placeholder="مثال: إدارة أعمال، كيمياء...">
+        </div>
+        <div class="field-group span2">
+          <label>ملاحظات <span class="hint">(اختياري)</span></label>
+          <input type="text" id="notes" placeholder="أي معلومة إضافية">
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-secondary" onclick="goTo(1)">→ السابق</button>
+      <button class="btn btn-primary" onclick="goTo(3)">المراجعة والإرسال ←</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Review -->
+  <div id="page3" style="display:none">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <div>
+        <div class="section-title">مراجعة البيانات قبل الإرسال</div>
+        <div class="section-sub">Review before submission</div>
+      </div>
+    </div>
+    <div class="form-body" id="reviewBody"></div>
+    <div class="nav-btns">
+      <button class="btn btn-secondary" onclick="goTo(2)">→ تعديل</button>
+      <button class="btn btn-submit" id="submitBtn" onclick="submitForm()">
+        <span id="submitLabel">إرسال البيانات ✓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="successScreen">
+    <div class="success-icon">✓</div>
+    <h2>تم إرسال بياناتك بنجاح!</h2>
+    <p>شكراً لك. تم تسجيل بياناتك وستُراجع من قِبل الإدارة المختصة.</p>
+    <div class="ref-code" id="refCode"></div>
+    <p style="margin-top:12px;font-size:13px">يمكنك إغلاق هذه الصفحة الآن.</p>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'hdaiacom_submissions';
+  let currentPage = 1;
+
+  function goTo(page) {
+    if (page > currentPage && !validatePage(currentPage)) return;
+
+    document.getElementById(`page${currentPage}`).style.display = 'none';
+    document.getElementById(`page${page}`).style.display = 'block';
+
+    // Update steps
+    for (let i = 1; i <= 3; i++) {
+      const s = document.getElementById(`s${i}`);
+      s.className = 'step';
+      if (i < page) s.classList.add('done');
+      else if (i === page) s.classList.add('active');
+    }
+    for (let i = 1; i <= 2; i++) {
+      const l = document.getElementById(`l${i}`);
+      l.className = 'step-line' + (i < page ? ' done' : '');
+    }
+
+    if (page === 3) buildReview();
+    currentPage = page;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function validatePage(page) {
+    const required = page === 1
+      ? ['fullName','idNumber','nationality','dob','mobile']
+      : ['jobTitleContract','jobTitleId','specialization','degree','major'];
+
+    let ok = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('error');
+      if (!el.value.trim()) {
+        el.classList.add('error');
+        ok = false;
+      }
+    });
+
+    if (!ok) showToast('يرجى تعبئة الحقول المطلوبة ⚠️', true);
+
+    // Mobile validation
+    if (page === 1) {
+      const mob = document.getElementById('mobile');
+      if (mob.value && !/^05\d{8}$/.test(mob.value)) {
+        mob.classList.add('error');
+        showToast('رقم الجوال غير صحيح (مثال: 0501234567)', true);
+        return false;
+      }
+    }
+
+    return ok;
+  }
+
+  function buildReview() {
+    const data = getData();
+    const sections = [
+      {
+        title: 'البيانات الشخصية',
+        fields: [
+          ['الاسم الكامل', data.fullName],
+          ['رقم الهوية / الإقامة', data.idNumber],
+          ['الجنسية', data.nationality],
+          ['تاريخ الميلاد', data.dob],
+          ['رقم الجوال', data.mobile],
+          ['البريد الإلكتروني', data.email || '—'],
+        ]
+      },
+      {
+        title: 'البيانات المهنية',
+        fields: [
+          ['المسمى الوظيفي في العقد', data.jobTitleContract],
+          ['المسمى الوظيفي في الهوية', data.jobTitleId],
+          ['التخصص المهني', data.specialization],
+          ['جهة العمل', data.employer],
+        ]
+      },
+      {
+        title: 'المؤهل العلمي',
+        fields: [
+          ['الدرجة العلمية', data.degree],
+          ['التخصص', data.major],
+          ['ملاحظات', data.notes || '—'],
+        ]
+      }
+    ];
+
+    let html = '';
+    sections.forEach(sec => {
+      html += `<div class="review-section"><h3>${sec.title}</h3><div class="review-grid">`;
+      sec.fields.forEach(([label, val]) => {
+        html += `<div class="review-item"><label>${label}</label><div class="val">${val}</div></div>`;
+      });
+      html += `</div></div>`;
+    });
+    document.getElementById('reviewBody').innerHTML = html;
+  }
+
+  function getData() {
+    return {
+      fullName: document.getElementById('fullName').value.trim(),
+      idNumber: document.getElementById('idNumber').value.trim(),
+      nationality: document.getElementById('nationality').value.trim(),
+      dob: document.getElementById('dob').value,
+      mobile: document.getElementById('mobile').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      jobTitleContract: document.getElementById('jobTitleContract').value.trim(),
+      jobTitleId: document.getElementById('jobTitleId').value.trim(),
+      specialization: document.getElementById('specialization').value.trim(),
+      employer: document.getElementById('employer').value.trim(),
+      degree: document.getElementById('degree').value,
+      major: document.getElementById('major').value.trim(),
+      notes: document.getElementById('notes').value.trim(),
+      submittedAt: new Date().toLocaleString('ar-SA'),
+      refCode: 'HDK-' + Date.now().toString(36).toUpperCase(),
+    };
+  }
+
+  async function submitForm() {
+    const btn = document.getElementById('submitBtn');
+    const label = document.getElementById('submitLabel');
+    btn.disabled = true;
+    label.innerHTML = '<span class="spinner"></span> جاري الإرسال...';
+
+    const data = getData();
+
+    try {
+      // Save locally
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      existing.push(data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+      // Simulate slight delay for UX
+      await new Promise(r => setTimeout(r, 1200));
+
+      // Show success
+      document.getElementById('page3').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      document.getElementById('refCode').textContent = `رقم المرجع: ${data.refCode}`;
+
+      // Update steps
+      ['s1','s2','s3'].forEach(id => {
+        document.getElementById(id).className = 'step done';
+      });
+      ['l1','l2'].forEach(id => {
+        document.getElementById(id).className = 'step-line done';
+      });
+
+    } catch(e) {
+      btn.disabled = false;
+      label.innerHTML = 'إرسال البيانات ✓';
+      showToast('حدث خطأ، يرجى المحاولة مجدداً', true);
+    }
+  }
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'show' + (isError ? ' error-toast' : '');
+    setTimeout(() => t.className = '', 3000);
+  }
+</script>
+</body>
+</html>
